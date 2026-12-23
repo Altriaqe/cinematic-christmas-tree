@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>蝴蝶光丝 · 3D 景深视差圣诞树</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/butterfly-qxgSdBjX.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/FestiveAudio-Dbr62v0_.js">
+    <link rel="stylesheet" crossorigin href="./assets/butterfly--bLmqTsh.css">
+  </head>
+  <body>
+    <div id="app" class="aspect-full">
+      <div id="stage-wrapper">
+        <canvas id="scene-canvas"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+        <div id="rec-badge" class="rec-badge hidden">
+          <span class="rec-dot"></span>
+          <span id="rec-time">REC 00:00</span>
+        </div>
+      </div>
+
+      <div id="hud">
+        <header class="hud-top">
+          <div class="brand-badge">
+            <span class="brand-icon">🦋</span>
+            <span class="brand-name">蝴蝶光丝 · 3D 视差</span>
+          </div>
+          <nav class="edition-nav" aria-label="版本切换">
+            <a class="edition-link" href="./index.html">🎄 星河鎏金</a>
+            <a class="edition-link active" href="./butterfly.html">🦋 蝴蝶光丝</a>
+            <a class="edition-link" href="./polaroid.html">✨ 黑金拍立得</a>
+          </nav>
+          <div class="top-right-group">
+            <div class="shot-pill">
+              <span class="shot-index" id="shot-index">01/05</span>
+              <span class="shot-sep">·</span>
+              <span class="shot-name" id="shot-name">全景初见</span>
+            </div>
+            <button id="btn-hide-hud" class="glass-btn compact" title="隐藏/显示界面 (H)">
+              <span>隐藏</span><kbd>H</kbd>
+            </button>
+          </div>
+        </header>
+
+        <button id="btn-show-hud" class="show-hud-pill hidden" title="显示界面 (H)">
+          🦋 显示控制栏 (H)
+        </button>
+
+        <footer class="hud-bottom">
+          <div class="timeline-row">
+            <button id="btn-play" class="icon-btn" title="播放 / 暂停 (Space)">⏸</button>
+            <button id="btn-restart" class="icon-btn" title="重播 (R)">↺</button>
+            <div class="scrubber-wrap">
+              <div class="chapters-bar" id="chapters-bar"></div>
+              <input id="timeline-slider" type="range" min="0" max="16" step="0.01" value="0" aria-label="书签时间轴" />
+            </div>
+            <span class="timecode" id="timecode">00.0 / 16.0s</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <button id="btn-camera" class="glass-btn active">🎬 书签运镜</button>
+              <button id="btn-mode-parallax" class="pill-btn active" data-mode="parallax">🦋 蝴蝶光丝视差</button>
+              <button id="btn-mode-hinged" class="pill-btn" data-mode="hinged">❄️ 冰晶六翼立体</button>
+            </div>
+
+            <div class="control-group" id="palette-group">
+              <button class="pill-btn active" data-palette="ice-dream">冰蓝梦境</button>
+              <button class="pill-btn" data-palette="aurora-pink">粉蓝极光</button>
+              <button class="pill-btn" data-palette="gold-night">鎏金星夜</button>
+            </div>
+
+            <div class="control-group">
+              <input id="input-to-text" class="to-input" type="text" value="To You" maxlength="18" placeholder="自定义落款如 To Justin" />
+              <button id="btn-aspect-916" class="pill-btn" data-aspect="9:16">9:16</button>
+              <button id="btn-aspect-full" class="pill-btn active" data-aspect="full">全屏</button>
+              <button id="btn-audio" class="glass-btn">🎵 音乐</button>
+              <button id="btn-record" class="glass-btn accent">🎥 录制视频</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+  </body>
+</html>
