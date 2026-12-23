@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>星河鎏金圣诞树 · 9.4万粒子高奢 3D 运镜</title>
+    <meta name="description" content="基于 Three.js + WebGL 打造的 9.4 万粒子星河鎏金圣诞树、蝴蝶光丝 3D 景深视差圣诞树与黑金拍立得互动体验。" />
+    <link rel="icon" href="data:," />
+    <!-- Non-blocking cross-platform luxury calligraphy fonts for mobile/WeChat/macOS/Linux -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,500&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/galaxy/style.css" />
+  </head>
+  <body>
+    <div id="app" class="aspect-full">
+      <div id="stage-wrapper">
+        <canvas id="scene-canvas"></canvas>
+
+        <!-- Haute-Couture Luxury Artistic Typography Lockup -->
+        <div id="title-overlay" class="font-french" aria-hidden="true">
+          <div class="title-kicker">
+            <svg class="kicker-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0 L14.4 9.6 L24 12 L14.4 14.4 L12 24 L9.6 14.4 L0 12 L9.6 9.6 Z" />
+            </svg>
+            <span>WINTER NOCTURNE · 2026</span>
+            <svg class="kicker-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0 L14.4 9.6 L24 12 L14.4 14.4 L12 24 L9.6 14.4 L0 12 L9.6 9.6 Z" />
+            </svg>
+          </div>
+
+          <div class="title-script-wrap">
+            <svg class="ornament-flake flake-left" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <g transform="translate(32 32)">
+                <path d="M0-24V24M-20.8-12L20.8 12M-20.8 12L20.8-12" />
+                <path d="M-5-16L0-21L5-16M-5 16L0 21L5 16M-16-4L-20-11L-12-13M16 4L20 11L12 13M-12 13L-20 11L-16 4M12-13L20-11L16-4" />
+                <circle cx="0" cy="0" r="3.5" fill="currentColor" stroke="none" />
+              </g>
+            </svg>
+
+            <h1 id="title-text">Merry Christmas</h1>
+
+            <svg class="ornament-star star-right" viewBox="0 0 48 48" fill="currentColor">
+              <path d="M24 0 L27.2 20.8 L48 24 L27.2 27.2 L24 48 L20.8 27.2 L0 24 L20.8 20.8 Z" />
+            </svg>
+          </div>
+
+          <svg class="title-flourish" viewBox="0 0 360 22" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="flourishGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="currentColor" stop-opacity="0" />
+                <stop offset="35%" stop-color="currentColor" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="65%" stop-color="currentColor" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M8 11 Q 92 10.2, 162 11" stroke="url(#flourishGrad)" stroke-width="1.2" />
+            <path d="M198 11 Q 268 10.2, 352 11" stroke="url(#flourishGrad)" stroke-width="1.2" />
+            <path d="M180 2 L183 9.5 L190 11 L183 12.5 L180 20 L177 12.5 L170 11 L177 9.5 Z" fill="#fff8e0" opacity="0.95" />
+            <circle cx="152" cy="11" r="1.4" fill="currentColor" opacity="0.7" />
+            <circle cx="208" cy="11" r="1.4" fill="currentColor" opacity="0.7" />
+          </svg>
+
+          <div class="title-sub" id="title-sub">MAY YOUR NIGHT SHINE WITH STARLIGHT</div>
+        </div>
+
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <div id="rec-badge" class="rec-badge hidden">
+          <span class="rec-dot"></span>
+          <span id="rec-time">REC 00:00</span>
+        </div>
+      </div>
+
+      <div id="hud">
+        <header class="hud-top">
+          <div class="brand-badge">
+            <span class="brand-star">✦</span>
+            <span class="brand-name">星河鎏金圣诞树</span>
+          </div>
+
+          <nav class="edition-nav" aria-label="版本切换">
+            <a class="edition-link active" href="./index.html">🎄 星河鎏金</a>
+            <a class="edition-link" href="./butterfly.html">🦋 蝴蝶光丝</a>
+            <a class="edition-link" href="./polaroid.html">✨ 黑金拍立得</a>
+          </nav>
+
+          <div class="top-right-group">
+            <div class="shot-pill">
+              <span class="shot-index" id="shot-index">01/04</span>
+              <span class="shot-sep">·</span>
+              <span class="shot-name" id="shot-name">星海点亮</span>
+            </div>
+            <button id="btn-hide-hud" class="glass-btn compact" title="隐藏/显示界面 (H)">
+              <span>隐藏</span><kbd>H</kbd>
+            </button>
+          </div>
+        </header>
+
+        <button id="btn-show-hud" class="show-hud-pill hidden" title="显示界面 (H)">
+          ✦ 显示控制栏 (H)
+        </button>
+
+        <footer class="hud-bottom">
+          <div class="timeline-row">
+            <button id="btn-play" class="icon-btn" title="播放 / 暂停 (Space)">⏸</button>
+            <button id="btn-restart" class="icon-btn" title="重播 (R)">↺</button>
+            <div class="scrubber-wrap">
+              <div class="chapters-bar" id="chapters-bar"></div>
+              <input id="timeline-slider" type="range" min="0" max="15" step="0.01" value="0" aria-label="运镜时间轴" />
+            </div>
+            <span class="timecode" id="timecode">00.0 / 15.0s</span>
+          </div>
+
+          <div class="controls-row">
+            <div class="control-group">
+              <button id="btn-camera" class="glass-btn active">🎬 电影运镜</button>
+            </div>
+
+            <div class="control-group" id="theme-group">
+              <button class="pill-btn active" data-theme="emerald-gold">翡翠鎏金</button>
+              <button class="pill-btn" data-theme="black-gold">黑金香槟</button>
+              <button class="pill-btn" data-theme="ice-sapphire">冰蓝星河</button>
+              <button class="pill-btn" data-theme="rose-nebula">玫瑰星云</button>
+            </div>
+
+            <div class="control-group" id="font-group">
+              <button class="pill-btn active" data-font="font-french">法式花体</button>
+              <button class="pill-btn" data-font="font-vivaldi">巴洛克体</button>
+              <button class="pill-btn" data-font="font-gabriola">典雅衬线</button>
+            </div>
+
+            <div class="control-group" id="aspect-group">
+              <button class="pill-btn" data-aspect="16:9">16:9</button>
+              <button class="pill-btn" data-aspect="9:16">9:16</button>
+              <button class="pill-btn active" data-aspect="full">全屏</button>
+            </div>
+
+            <div class="control-group">
+              <input id="input-title" class="text-input" type="text" value="Merry Christmas" maxlength="28" placeholder="自定义艺术字" />
+              <button id="btn-title-toggle" class="glass-btn active" title="显示/隐藏艺术字">文字</button>
+              <button id="btn-audio" class="glass-btn">🎵 音乐</button>
+              <button id="btn-record" class="glass-btn accent">🎥 录制视频</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="./src/galaxy/main.js"></script>
+  </body>
+</html>
